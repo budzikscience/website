@@ -511,5 +511,11 @@
       "label": "Get in touch",
       "href": "mailto:mibu@mpe.au.dk?subject=Opportunities%20in%20the%20LITE%20group"
     }
+  },
+  "event": {
+    "title": "SLiMS 2027: Symposium on Lightweight Materials and Structures",
+    "text": "2–4 June 2027, Navitas, Aarhus University. Held together with the 7th European Lightweighting Network Conference.",
+    "href": "slims2027/index.html",
+    "label": "Visit the conference page"
   }
 }

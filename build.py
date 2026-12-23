@@ -75,7 +75,8 @@ VENN = f"""
 </svg>"""
 
 NAV = [("index.html#fields", "Research", "research"), ("publications.html", "Publications", "publications"),
-       ("opportunities.html", "Opportunities", "opportunities"), ("about.html", "About", "about"), ("about.html#contact", "Contact", "contact")]
+       ("opportunities.html", "Opportunities", "opportunities"),
+       ("slims2027/index.html", "SLiMS 2027", "slims"), ("about.html", "About", "about"), ("about.html#contact", "Contact", "contact")]
 
 
 def page(fname, title, body, active="", description=None):
@@ -148,6 +149,10 @@ cards = "".join(f"""
       </a>""" for i, f in enumerate(FIELDS, 1))
 
 SHOWCASE = f'''<div class="showcase reveal"><div class="showcase-text"><h3>{e(sc["title"])}</h3><p>{e(sc["text"])}</p></div><div class="showcase-media">{media(sc)}</div></div>''' if sc.get("video") else ""
+# Conference band under the hero. Remove the "event" block in site.json to hide it.
+EV = S.get("event")
+EVENT = (f'<section class="event-band"><div class="wrap event-in"><div><h2>{e(EV["title"])}</h2><p>{e(EV["text"])}</p></div>'
+         f'<a class="btn" href="{e(EV["href"])}">{e(EV["label"])}</a></div></section>') if EV else ""
 home = f"""
 <section class="hero">
   <div class="lattice" aria-hidden="true"></div>
@@ -164,7 +169,7 @@ home = f"""
     <figure class="hero-media">{media(H)}<figcaption>{e(H["caption"])}</figcaption></figure>
   </div>
 </section>
-
+{EVENT}
 <section class="section section-soft" id="fields">
   <div class="wrap">
     <div class="fields-top">
@@ -363,7 +368,7 @@ nf_body = """
 """
 page("404.html", "Page not found", nf_body)
 base = m["site_url"].rstrip("/")
-urls = "".join(f"<url><loc>{base}/{'' if f == 'index.html' else f}</loc></url>" for f in built)
+urls = "".join(f"<url><loc>{base}/{'' if f == 'index.html' else f}</loc></url>" for f in built) + f"<url><loc>{base}/slims2027/</loc></url>"
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>', encoding="utf-8")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
 

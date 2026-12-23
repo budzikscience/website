@@ -329,3 +329,12 @@ p { margin: 0 0 1em; }
 .fig figcaption { font-style: italic; font-size: 12.5px; }
 .cc { display: grid; grid-template-columns: auto 1fr; gap: 20px 28px; align-items: start; }
 @media (max-width: 960px) { .cc { grid-template-columns: 1fr; } }
+
+/* Conference band on the front page */
+.event-band { background: #0b1b3a; color: #fff; }
+.event-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; padding-top: 28px; padding-bottom: 28px; }
+.event-in > div { flex: 1 1 420px; }
+.event-in h2 { font-size: 24px; line-height: 1.25; }
+.event-in p { margin: 6px 0 0; color: #bcd0e2; font-size: 16px; }
+.event-in .btn { background: #19c3cf; color: #062433; }
+.event-in .btn:hover { background: #5fe0e8; }
