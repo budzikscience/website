@@ -368,7 +368,7 @@ nf_body = """
 """
 page("404.html", "Page not found", nf_body)
 base = m["site_url"].rstrip("/")
-urls = "".join(f"<url><loc>{base}/{'' if f == 'index.html' else f}</loc></url>" for f in built) + f"<url><loc>{base}/slims2027/</loc></url>"
+urls = "".join(f"<url><loc>{base}/{'' if f == 'index.html' else f}</loc></url>" for f in built) + f"<url><loc>{base}/slims2027/</loc></url>" + "".join(f"<url><loc>{base}/slims2027/{f}</loc></url>" for f in ['programme.html', 'posters.html', 'exhibition.html', 'practical.html', 'organisers.html', 'register.html'])
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>', encoding="utf-8")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
 
